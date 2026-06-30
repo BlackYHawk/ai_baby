@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <!-- 移除 ActionBar -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <!-- 设置状态栏透明 -->
+        <item name="android:windowTranslucentStatus">true</item>
+        <!-- 设置导航栏透明 -->
+        <item name="android:windowTranslucentNavigation">true</item>
+        <!-- 允许绘制系统栏背景 -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <!-- 全屏模式 -->
+        <item name="android:windowFullscreen">false</item>
+    </style>
+</resources>
