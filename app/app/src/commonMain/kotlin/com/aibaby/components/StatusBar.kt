@@ -1,21 +1,24 @@
 package com.aibaby.components
 
+import com.tencent.kuikly.compose.foundation.layout.Spacer
+import com.tencent.kuikly.compose.foundation.layout.fillMaxWidth
+import com.tencent.kuikly.compose.foundation.layout.height
+import com.tencent.kuikly.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import com.tencent.kuikly.compose.foundation.layout.*
-import com.tencent.kuikly.compose.material3.Text
 import com.tencent.kuikly.compose.ui.Modifier
-import com.tencent.kuikly.compose.ui.unit.dp
-import com.tencent.kuikly.compose.ui.unit.sp
-import com.aibaby.theme.AIBabyColors
-import com.aibaby.theme.AIBabyType
+import com.aibaby.utils.PlatformUtils
 
+/**
+ * 状态栏安全区占位组件
+ * 不绘制系统内容，仅提供安全区间距
+ * 小程序模式下额外预留胶囊按钮右侧间距
+ */
 @Composable
 fun StatusBar() {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(top = 18.dp, start = 26.dp, end = 26.dp).height(29.dp),
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        Text(text = "9:41", style = AIBabyType.MetaStrong)
-        // Battery/signal icons omitted in Kuikly (no SVG support)
-    }
+    Spacer(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(PlatformUtils.statusBarPadding())
+            .padding(end = PlatformUtils.capsuleEndPadding())
+    )
 }

@@ -13,6 +13,7 @@ import com.tencent.kuikly.compose.ui.text.font.FontWeight
 import com.tencent.kuikly.compose.ui.unit.*
 import com.aibaby.components.*
 import com.aibaby.theme.*
+import com.aibaby.utils.PlatformUtils
 
 @Composable
 fun BabyGrowthScreen(
@@ -24,9 +25,13 @@ fun BabyGrowthScreen(
     var selectedChartTab by remember { mutableStateOf(0) }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp),
+        Row(Modifier.fillMaxWidth().padding(
+            start = PlatformUtils.horizontalPadding(),
+            end = PlatformUtils.endPadding() + PlatformUtils.headerEndPadding(),
+            top = 8.dp,
+            bottom = 16.dp
+        ),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
             Column {
                 Text("宝宝成长", fontSize = 11.sp, fontFamily = FontFamily.Monospace,
@@ -43,7 +48,11 @@ fun BabyGrowthScreen(
         }
 
         LazyColumn(Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 28.dp),
+            contentPadding = PaddingValues(
+                start = PlatformUtils.horizontalPadding(),
+                end = PlatformUtils.endPadding(),
+                bottom = 28.dp
+            ),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // Baby profile card
             item {

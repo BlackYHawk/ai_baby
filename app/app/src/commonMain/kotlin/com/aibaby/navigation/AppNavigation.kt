@@ -53,7 +53,7 @@ import com.aibaby.screens.vaccine.VaccineListScreen
 import com.aibaby.components.TabBar
 import com.aibaby.modules.UserPreferences
 import com.aibaby.components.TabItem
-import com.tencent.kuikly.core.module.PagerScope
+import com.tencent.kuikly.core.pager.Pager
 
 enum class Screen {
     Guest,
@@ -102,10 +102,10 @@ enum class Screen {
     ArticleDetail,
 }
 @Composable
-fun AppNavigation(scope: PagerScope) {
+fun AppNavigation(pager: Pager) {
     // 根据用户是否已选择模式决定初始屏幕
     val initialScreen = remember {
-        val userMode = UserPreferences.getUserMode(scope)
+        val userMode = UserPreferences.getUserMode(pager)
         when (userMode) {
             UserPreferences.UserMode.PRECONCEPTION -> Screen.Preconception
             UserPreferences.UserMode.PREGNANCY -> Screen.Pregnancy
@@ -138,7 +138,7 @@ fun AppNavigation(scope: PagerScope) {
             Screen.PrenatalRecords -> Screen.Pregnancy
             // 如果用户是从引导页直接进入的，返回到引导页
             Screen.Preconception, Screen.Pregnancy, Screen.BabyGrowth -> {
-                val userMode = UserPreferences.getUserMode(scope)
+                val userMode = UserPreferences.getUserMode(pager)
                 if (userMode != null) Screen.Onboarding else Screen.Home
             }
             else -> Screen.Home
@@ -158,7 +158,7 @@ fun AppNavigation(scope: PagerScope) {
 
             Screen.Onboarding -> OnboardingScreen(
                 onModeSelected = { mode ->
-                    UserPreferences.saveUserMode(scope, mode)
+                    UserPreferences.saveUserMode(pager, mode)
                     when (mode) {
                         UserPreferences.UserMode.PRECONCEPTION -> navigate(Screen.Preconception)
                         UserPreferences.UserMode.PREGNANCY -> navigate(Screen.Pregnancy)
@@ -234,7 +234,10 @@ fun AppNavigation(scope: PagerScope) {
                 onSave = { back() }
             )
 
-            Screen.PrenatalRecords -> PrenatalRecordsScreen(onBack = { back() })
+            Screen.PrenatalRecords -> PrenatalRecordsScreen(
+                onBack = { back() },
+                onAdd = { navigate(Screen.PrenatalAdd) }
+            )
 
             Screen.Preconception -> PreconceptionScreen(
                 onBack = { back() },
@@ -346,8 +349,11 @@ fun AppNavigation(scope: PagerScope) {
             Screen.Settings -> SettingsScreen(
                 onBack = { back() },
                 onNavigateToProfile = { navigate(Screen.ProfileInfo) },
+                onNavigateToPrivacy = { navigate(Screen.Privacy) },
+                onNavigateToAbout = { navigate(Screen.About) },
+                onNavigateToPrivacyPermissions = { navigate(Screen.PrivacyPermissions) },
                 onLogout = {
-                    UserPreferences.clear(scope)
+                    UserPreferences.clear(pager)
                     navigate(Screen.Onboarding)
                 }
             )

@@ -1,6 +1,7 @@
 package com.aibaby.modules
 
-import com.tencent.kuikly.core.module.PagerScope
+import com.tencent.kuikly.core.pager.Pager
+import com.tencent.kuikly.core.module.SharedPreferencesModule
 
 /**
  * 用户偏好设置模块，用于保存和读取用户选择的模式
@@ -25,12 +26,10 @@ object UserPreferences {
 
     /**
      * 保存用户选择的模式
-     * @param scope PagerScope 用于获取 SharedPreferencesModule
+     * @param pager Pager 用于获取 SharedPreferencesModule
      */
-    fun saveUserMode(scope: PagerScope, mode: UserMode) {
-        val sp = scope.acquireModule<com.tencent.kuikly.core.module.SharedPreferencesModule>(
-            com.tencent.kuikly.core.module.SharedPreferencesModule.MODULE_NAME
-        )
+    fun saveUserMode(pager: Pager, mode: UserMode) {
+        val sp = pager.acquireModule<SharedPreferencesModule>(SharedPreferencesModule.MODULE_NAME)
         sp.setString(KEY_USER_MODE, mode.name)
         sp.setString(KEY_IS_FIRST_LAUNCH, "false")
         // 更新缓存
@@ -40,16 +39,14 @@ object UserPreferences {
 
     /**
      * 获取用户选择的模式，如果未设置则返回null
-     * @param scope PagerScope 用于获取 SharedPreferencesModule
+     * @param pager Pager 用于获取 SharedPreferencesModule
      */
-    fun getUserMode(scope: PagerScope): UserMode? {
+    fun getUserMode(pager: Pager): UserMode? {
         // 先检查缓存
         if (cachedUserMode != null) {
             return cachedUserMode
         }
-        val sp = scope.acquireModule<com.tencent.kuikly.core.module.SharedPreferencesModule>(
-            com.tencent.kuikly.core.module.SharedPreferencesModule.MODULE_NAME
-        )
+        val sp = pager.acquireModule<SharedPreferencesModule>(SharedPreferencesModule.MODULE_NAME)
         val modeName = sp.getString(KEY_USER_MODE)
         return if (modeName.isNullOrEmpty()) {
             null
@@ -66,16 +63,14 @@ object UserPreferences {
 
     /**
      * 检查是否是首次启动
-     * @param scope PagerScope 用于获取 SharedPreferencesModule
+     * @param pager Pager 用于获取 SharedPreferencesModule
      */
-    fun isFirstLaunch(scope: PagerScope): Boolean {
+    fun isFirstLaunch(pager: Pager): Boolean {
         // 先检查缓存
         if (cachedIsFirstLaunch != null) {
             return cachedIsFirstLaunch!!
         }
-        val sp = scope.acquireModule<com.tencent.kuikly.core.module.SharedPreferencesModule>(
-            com.tencent.kuikly.core.module.SharedPreferencesModule.MODULE_NAME
-        )
+        val sp = pager.acquireModule<SharedPreferencesModule>(SharedPreferencesModule.MODULE_NAME)
         val isFirst = sp.getString(KEY_IS_FIRST_LAUNCH)
         val result = isFirst.isNullOrEmpty() || isFirst == "true"
         cachedIsFirstLaunch = result
@@ -84,12 +79,10 @@ object UserPreferences {
 
     /**
      * 清除用户偏好设置（用于登出等场景）
-     * @param scope PagerScope 用于获取 SharedPreferencesModule
+     * @param pager Pager 用于获取 SharedPreferencesModule
      */
-    fun clear(scope: PagerScope) {
-        val sp = scope.acquireModule<com.tencent.kuikly.core.module.SharedPreferencesModule>(
-            com.tencent.kuikly.core.module.SharedPreferencesModule.MODULE_NAME
-        )
+    fun clear(pager: Pager) {
+        val sp = pager.acquireModule<SharedPreferencesModule>(SharedPreferencesModule.MODULE_NAME)
         sp.setString(KEY_USER_MODE, "")
         sp.setString(KEY_IS_FIRST_LAUNCH, "true")
         // 清除缓存

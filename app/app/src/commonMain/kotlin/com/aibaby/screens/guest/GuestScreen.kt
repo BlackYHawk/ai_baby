@@ -21,7 +21,7 @@ fun GuestScreen(
 ) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
         StatusBar()
-        // Header
+        // Header with login button
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Top) {
             Column {
@@ -32,13 +32,15 @@ fun GuestScreen(
                     fontFamily = FontFamily.Serif, letterSpacing = (-0.02).sp,
                     lineHeight = 1.1.sp, color = AIBabyColors.TextPrimary)
             }
+            // Login button in header (design: guest-login-nav)
             Box(Modifier.size(36.dp).background(AIBabyColors.Primary, RoundedCornerShape(999.dp))
-                .border(1.dp, AIBabyColors.Primary, RoundedCornerShape(999.dp)),
+                .border(1.dp, AIBabyColors.Primary, RoundedCornerShape(999.dp))
+                .clickable { onNavigateToLogin() },
                 contentAlignment = Alignment.Center) {
                 Text("👤", fontSize = 16.sp, color = Color.White)
             }
         }
-        // Hero card
+        // Hero card (design: guest-hero)
         Card(modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
             shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(containerColor = AIBabyColors.Surface),
@@ -63,36 +65,31 @@ fun GuestScreen(
                 }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        // Feature grid
-        Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GuestFeature("🤰", "孕期跟踪", "孕周自动算", Color(0xFFC07080), Modifier.weight(1f))
-                GuestFeature("👶", "宝宝成长", "发育曲线记录", AIBabyColors.Primary, Modifier.weight(1f))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GuestFeature("📖", "健康资讯", "每日更新推送", Color(0xFF4A85B0), Modifier.weight(1f))
-                GuestFeature("🔔", "提醒管理", "产检/疫苗/儿保", Color(0xFFB08010), Modifier.weight(1f))
-            }
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                GuestFeature("🛡", "备孕调理", "排卵追踪/孕前检查", Color(0xFF4A8050), Modifier.weight(1f))
-                Spacer(Modifier.weight(1f))
-            }
+        Spacer(Modifier.height(20.dp))
+        // Feature list - single column (design: guest-features)
+        Column(Modifier.padding(horizontal = 20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            GuestFeatureRow("🤰", "孕期跟踪", "孕周自动算", Color(0xFFC07080))
+            GuestFeatureRow("👶", "宝宝成长", "发育曲线记录", Color(0xFF7DA870))
+            GuestFeatureRow("📖", "健康资讯", "每日更新推送", Color(0xFF4A85B0))
+            GuestFeatureRow("🔔", "提醒管理", "产检/疫苗/儿保", Color(0xFFB08010))
+            GuestFeatureRow("🛡", "备孕调理", "排卵追踪/孕前检查", Color(0xFF4A8050))
         }
     }
 }
 
 @Composable
-private fun GuestFeature(icon: String, title: String, desc: String, iconBg: Color, modifier: Modifier) {
-    Card(modifier = modifier, shape = RoundedCornerShape(14.dp),
+private fun GuestFeatureRow(icon: String, title: String, desc: String, iconBg: Color) {
+    Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = AIBabyColors.Surface),
         border = BorderStroke(1.dp, AIBabyColors.Border)) {
-        Column(Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).background(iconBg.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center) { Text(icon, fontSize = 20.sp) }
-            Spacer(Modifier.height(8.dp))
-            Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            Text(desc, fontSize = 11.sp, color = AIBabyColors.TextSecondary)
+            Spacer(Modifier.width(12.dp))
+            Column {
+                Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                Text(desc, fontSize = 11.sp, color = AIBabyColors.TextSecondary)
+            }
         }
     }
 }

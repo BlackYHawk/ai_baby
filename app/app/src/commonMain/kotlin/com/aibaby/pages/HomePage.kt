@@ -13,6 +13,6 @@ import com.tencent.kuikly.core.annotations.Page
 class HomePage : ComposeContainer() {
     override fun willInit() {
         super.willInit()
-        setContent { AppNavigation(scope = this) }
+        setContent { AppNavigation(pager = this) }
     }
 }
