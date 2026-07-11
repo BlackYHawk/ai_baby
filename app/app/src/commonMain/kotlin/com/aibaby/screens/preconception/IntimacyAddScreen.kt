@@ -16,7 +16,6 @@ fun IntimacyAddScreen(onBack: () -> Unit = {}, onSave: () -> Unit = {}) {
     var notes by remember { mutableStateOf("") }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }; Text("添加记录", style = AIBabyType.Title)

@@ -20,14 +20,15 @@ fun InfoFeedScreen(onBack: () -> Unit = {}) {
     val tabs = listOf("推荐", "孕期护理", "宝宝喂养", "健康科普", "早教启蒙")
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
-        // Header
+        // Header matching design: back + 健康资讯 + search
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }
             Spacer(Modifier.width(12.dp))
             Text("健康资讯", fontSize = 26.sp, fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Serif, letterSpacing = (-0.02).sp)
+            Spacer(Modifier.weight(1f))
+            IconBtn("🔍") { /* search action */ }
         }
         // Tabs
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),

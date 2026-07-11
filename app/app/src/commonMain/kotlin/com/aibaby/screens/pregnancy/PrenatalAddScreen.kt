@@ -23,7 +23,6 @@ fun PrenatalAddScreen(onBack: () -> Unit = {}, onSave: () -> Unit = {}) {
     var note by remember { mutableStateOf("") }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header (design: detail-header)
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {

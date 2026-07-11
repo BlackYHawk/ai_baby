@@ -46,26 +46,27 @@ object PlatformUtils {
     fun isWeb(): Boolean = currentPlatform == Platform.WEB
 
     /**
-     * 获取水平内边距
-     * 小程序右侧导航栏会更宽，需要更大的右侧内边距
+     * 获取水平内边距（左侧）
+     * APP和小程序左侧内边距一致，均为20dp
      */
     fun horizontalPadding(): Dp = 20.dp
 
     /**
-     * 获取右侧内边距（考虑小程序导航栏）
-     * 小程序右侧需要额外的空间
+     * 获取右侧内边距
+     * 小程序右侧需要额外的87dp胶囊按钮空间，替代普通右侧内边距
+     * 对应设计稿 --nav-right: max(16px, 88px) (WX模式)
      */
-    fun endPadding(): Dp = if (isMiniApp()) 28.dp else 20.dp
+    fun endPadding(): Dp = if (isMiniApp()) 87.dp else 20.dp
 
     /**
      * 获取头部右侧按钮区域的内边距
      * 小程序需要更大的右侧内边距以避免与胶囊按钮重叠
+     * 对应设计稿 --nav-right-safe
      */
-    fun headerEndPadding(): Dp = if (isMiniApp()) 16.dp else 0.dp
+    fun headerEndPadding(): Dp = 0.dp
 
     /**
-     * 获取状态栏高度（用于全屏页面）
-     * 不同平台的状态栏高度可能不同
+     * 获取状态栏高度
      */
     fun statusBarPadding(): Dp = 18.dp
 

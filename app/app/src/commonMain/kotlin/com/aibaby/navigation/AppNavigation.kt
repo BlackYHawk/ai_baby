@@ -50,12 +50,21 @@ import com.aibaby.screens.settings.ProfileInfoScreen
 import com.aibaby.screens.settings.SettingsScreen
 import com.aibaby.screens.vaccine.VaccineAddScreen
 import com.aibaby.screens.vaccine.VaccineListScreen
+import com.aibaby.components.StatusBar
+import com.tencent.kuikly.compose.foundation.layout.Box
+import com.tencent.kuikly.compose.foundation.layout.Column
+import com.tencent.kuikly.compose.foundation.layout.fillMaxSize
+import com.tencent.kuikly.compose.ui.Modifier
+import com.tencent.kuikly.compose.foundation.layout.padding
 import com.aibaby.components.TabBar
 import com.aibaby.modules.UserPreferences
 import com.aibaby.components.TabItem
 import com.tencent.kuikly.core.pager.Pager
 
 enum class Screen {
+    PregnancyGuest,
+    BabyGuest,
+    PreconceptionGuest,
     Guest,
     Onboarding,
     Login,
@@ -103,51 +112,51 @@ enum class Screen {
 }
 @Composable
 fun AppNavigation(pager: Pager) {
-    // 根据用户是否已选择模式决定初始屏幕
-    val initialScreen = remember {
-        val userMode = UserPreferences.getUserMode(pager)
-        when (userMode) {
-            UserPreferences.UserMode.PRECONCEPTION -> Screen.Preconception
-            UserPreferences.UserMode.PREGNANCY -> Screen.Pregnancy
-            UserPreferences.UserMode.BABY -> Screen.BabyGrowth
-            null -> Screen.Onboarding
-        }
-    }
-    var currentScreen by remember { mutableStateOf(initialScreen) }
-    var selectedTab by remember { mutableStateOf(TabItem.HOME) }
-    var selectedBabyId by remember { mutableStateOf("") }
-    var selectedPostId by remember { mutableStateOf("") }
-    var selectedArticleId by remember { mutableStateOf("") }
+    Column(Modifier.fillMaxSize()) {
+        StatusBar()
 
-    fun navigate(screen: Screen) {
-        currentScreen = screen
-    }
-
-    fun back() {
-        currentScreen = when (currentScreen) {
-            Screen.Login, Screen.Register -> Screen.Guest
-            Screen.BabyDetail, Screen.BabyInfoEdit, Screen.BabyProfile -> Screen.BabyGrowth
-            Screen.GrowthAdd, Screen.GrowthDetail, Screen.GrowthRecords -> Screen.BabyGrowth
-            Screen.CheckupAdd -> Screen.CheckupList
-            Screen.VaccineAdd -> Screen.VaccineList
-            Screen.ProfileInfo, Screen.Privacy, Screen.About, Screen.PrivacyPermissions -> Screen.Settings
-            Screen.KickCounter, Screen.KickRecords, Screen.PregnancyPhotos, Screen.PregnancyPhotoAdd, Screen.PrenatalAdd -> Screen.Pregnancy
-            Screen.Ovulation, Screen.OvulationAdd, Screen.BBT, Screen.BBTAdd, Screen.Intimacy, Screen.IntimacyAdd, Screen.CheckupPre, Screen.CheckupPreAdd, Screen.PreconceptionArticles -> Screen.Preconception
-            Screen.ForumDetail, Screen.ForumPost -> Screen.Forum
-            Screen.ArticleDetail -> Screen.InfoFeed
-            Screen.PrenatalRecords -> Screen.Pregnancy
-            // 如果用户是从引导页直接进入的，返回到引导页
-            Screen.Preconception, Screen.Pregnancy, Screen.BabyGrowth -> {
-                val userMode = UserPreferences.getUserMode(pager)
-                if (userMode != null) Screen.Onboarding else Screen.Home
+        // 导航状态 - 在 Column 作用域中，以便 TabBar 也能访问
+        val initialScreen = remember {
+            val userMode = UserPreferences.getUserMode(pager)
+            when (userMode) {
+                UserPreferences.UserMode.PRECONCEPTION -> Screen.Preconception
+                UserPreferences.UserMode.PREGNANCY -> Screen.Pregnancy
+                UserPreferences.UserMode.BABY -> Screen.BabyGrowth
+                null -> Screen.Onboarding
             }
-            else -> Screen.Home
         }
-    }
+        var currentScreen by remember { mutableStateOf(initialScreen) }
+        var selectedTab by remember { mutableStateOf(TabItem.HOME) }
+        var selectedBabyId by remember { mutableStateOf("") }
+        var selectedPostId by remember { mutableStateOf("") }
+        var selectedArticleId by remember { mutableStateOf("") }
 
-    val showTabBar = currentScreen in setOf(
-        Screen.Home, Screen.Pregnancy, Screen.BabyGrowth, Screen.Reminders, Screen.Settings
-    )
+        fun navigate(screen: Screen) {
+            currentScreen = screen
+        }
+
+        fun back() {
+            currentScreen = when (currentScreen) {
+                Screen.Login, Screen.Register -> Screen.Guest
+                Screen.BabyDetail, Screen.BabyInfoEdit, Screen.BabyProfile -> Screen.BabyGrowth
+                Screen.GrowthAdd, Screen.GrowthDetail, Screen.GrowthRecords -> Screen.BabyGrowth
+                Screen.CheckupAdd -> Screen.CheckupList
+                Screen.VaccineAdd -> Screen.VaccineList
+                Screen.ProfileInfo, Screen.Privacy, Screen.About, Screen.PrivacyPermissions -> Screen.Settings
+                Screen.KickCounter, Screen.KickRecords, Screen.PregnancyPhotos, Screen.PregnancyPhotoAdd, Screen.PrenatalAdd -> Screen.Pregnancy
+                Screen.Ovulation, Screen.OvulationAdd, Screen.BBT, Screen.BBTAdd, Screen.Intimacy, Screen.IntimacyAdd, Screen.CheckupPre, Screen.CheckupPreAdd, Screen.PreconceptionArticles -> Screen.Preconception
+                Screen.ForumDetail, Screen.ForumPost -> Screen.Forum
+                Screen.ArticleDetail -> Screen.InfoFeed
+                Screen.PrenatalRecords -> Screen.Pregnancy
+                Screen.Preconception, Screen.Pregnancy, Screen.BabyGrowth -> {
+                    val userMode = UserPreferences.getUserMode(pager)
+                    if (userMode != null) Screen.Onboarding else Screen.Home
+                }
+                else -> Screen.Home
+            }
+        }
+
+        Box(Modifier.weight(1f)) {
 
     androidx.compose.runtime.key(currentScreen) {
         when (currentScreen) {
@@ -397,6 +406,11 @@ fun AppNavigation(pager: Pager) {
             )
         }
     }
+    }
+
+    val showTabBar = currentScreen in setOf(
+        Screen.Home, Screen.Pregnancy, Screen.BabyGrowth, Screen.Reminders, Screen.Settings
+    )
 
     if (showTabBar) {
         TabBar(selectedTab = selectedTab) { tab ->
@@ -408,5 +422,6 @@ fun AppNavigation(pager: Pager) {
                 TabItem.REMINDERS -> Screen.Reminders
             }
         }
+    }
     }
 }

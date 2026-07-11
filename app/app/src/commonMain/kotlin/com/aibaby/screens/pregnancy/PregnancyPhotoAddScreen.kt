@@ -20,7 +20,6 @@ fun PregnancyPhotoAddScreen(onBack: () -> Unit = {}, onSave: () -> Unit = {}) {
     var date by remember { mutableStateOf("2026-05-08") }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header with save button (design: detail-header + save icon-btn)
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,

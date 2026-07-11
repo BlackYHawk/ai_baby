@@ -26,7 +26,6 @@ fun PregnancyScreen(
     onNavigateToReminders: () -> Unit = {}
 ) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
 
         // ─── Header ───
         Row(

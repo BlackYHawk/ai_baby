@@ -14,7 +14,6 @@ import com.aibaby.theme.*
 @Composable
 fun ArticleDetailScreen(articleId: String = "", onBack: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }

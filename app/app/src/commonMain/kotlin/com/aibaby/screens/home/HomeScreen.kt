@@ -16,6 +16,7 @@ import com.tencent.kuikly.compose.ui.text.style.TextOverflow
 import com.tencent.kuikly.compose.ui.unit.*
 import com.aibaby.components.*
 import com.aibaby.theme.*
+import com.aibaby.utils.PlatformUtils
 
 // ═══════════════════════════════════════
 // Navigation callbacks consolidated
@@ -58,7 +59,6 @@ fun HomeScreen(
     val currentDate by remember { mutableStateOf("星期四 · 5月7日") }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
 
         // ─── Header ───
         HeaderSection(
@@ -146,7 +146,12 @@ private fun HeaderSection(
     onSettings: () -> Unit
 ) {
     Row(
-        Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 16.dp),
+        Modifier.fillMaxWidth().padding(
+            start = PlatformUtils.horizontalPadding(),
+            end = PlatformUtils.endPadding() + PlatformUtils.headerEndPadding(),
+            top = 8.dp,
+            bottom = 16.dp
+        ),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.Top
     ) {
@@ -184,7 +189,10 @@ private fun SectionBlock(
     title: String,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Column(Modifier.padding(horizontal = 20.dp)) {
+    Column(Modifier.padding(
+        start = PlatformUtils.horizontalPadding(),
+        end = PlatformUtils.endPadding()
+    )) {
         Text(
             title,
             fontSize = 17.sp,

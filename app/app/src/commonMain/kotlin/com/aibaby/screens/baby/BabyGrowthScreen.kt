@@ -113,11 +113,41 @@ fun BabyGrowthScreen(
                                 Text("近6个月", fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = AIBabyColors.TextSecondary)
                             }
                             Spacer(Modifier.height(8.dp))
-                            // Chart placeholder with data points
-                            Box(Modifier.fillMaxWidth().height(80.dp)
-                                .background(AIBabyColors.FgSoft, RoundedCornerShape(8.dp)),
-                                contentAlignment = Alignment.Center) {
-                                Text("📈 58cm · 高于同龄 15%", fontSize = 12.sp, color = AIBabyColors.TextSecondary)
+                            // Data point visualization matching design SVG
+                            Column(Modifier.fillMaxWidth().height(100.dp)) {
+                                // Grid lines
+                                listOf(0.2f, 0.4f, 0.6f, 0.8f).forEach { offset ->
+                                    Box(Modifier.fillMaxWidth().height(1.dp)
+                                        .padding(top = (90.dp * offset))
+                                        .background(AIBabyColors.Border))
+                                }
+                                // Data points and connecting line
+                                val dataPoints = listOf(55f, 52f, 48f, 44f, 40f, 38f, 35f)
+                                val maxPoint = dataPoints.max()
+                                val minPoint = dataPoints.min()
+                                val chartHeight = 80.dp
+                                val pointSpacing = (300.dp / (dataPoints.size - 1))
+                                Row(Modifier.fillMaxWidth().height(chartHeight),
+                                    horizontalArrangement = Arrangement.SpaceBetween) {
+                                    dataPoints.forEach { value ->
+                                        val yOffset = ((value - minPoint) / (maxPoint - minPoint)) * chartHeight
+                                        Box(Modifier.size(8.dp)
+                                            .offset(y = yOffset)
+                                            .background(AIBabyColors.Primary, RoundedCornerShape(4.dp)))
+                                    }
+                                }
+                                // Labels
+                                Row(Modifier.fillMaxWidth().padding(top = 4.dp),
+                                    horizontalArrangement = Arrangement.SpaceBetween) {
+                                    listOf("1月","2月","3月","4月","5月","6月","7月").forEach { label ->
+                                        Text(label, fontSize = 9.sp, fontFamily = FontFamily.Monospace,
+                                            color = AIBabyColors.TextSecondary)
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(4.dp))
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                                Text("高于同龄 15%", fontSize = 11.sp, color = AIBabyColors.TextSecondary)
                             }
                         }
                     }

@@ -13,13 +13,16 @@ import com.tencent.kuikly.compose.ui.text.font.FontWeight
 import com.tencent.kuikly.compose.ui.unit.*
 import com.aibaby.components.*
 import com.aibaby.theme.*
+import com.aibaby.utils.PlatformUtils
 
 @Composable
 fun RemindersScreen(onBack: () -> Unit = {}, onAddReminder: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
+        Row(Modifier.fillMaxWidth().padding(
+            start = PlatformUtils.horizontalPadding(),
+            end = PlatformUtils.endPadding() + PlatformUtils.headerEndPadding(),
+            top = 8.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }
             Spacer(Modifier.width(12.dp))
@@ -29,7 +32,8 @@ fun RemindersScreen(onBack: () -> Unit = {}, onAddReminder: () -> Unit = {}) {
             IconBtn("+") { onAddReminder() }
         }
 
-        LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp),
+        LazyColumn(Modifier.fillMaxSize()
+            .padding(start = PlatformUtils.horizontalPadding(), end = PlatformUtils.endPadding()),
             verticalArrangement = Arrangement.spacedBy(8.dp)) {
             // Today section
             item {

@@ -26,7 +26,6 @@ fun PreconceptionScreen(
     onNavigateToArticles: () -> Unit = {}
 ) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header
         Row(
             Modifier.fillMaxWidth().padding(

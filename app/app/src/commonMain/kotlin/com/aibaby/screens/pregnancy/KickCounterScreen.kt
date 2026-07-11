@@ -20,7 +20,6 @@ fun KickCounterScreen(onBack: () -> Unit = {}, onNavigateToRecords: () -> Unit =
     val target = 10
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically) {

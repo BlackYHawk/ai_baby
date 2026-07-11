@@ -18,6 +18,7 @@ import com.tencent.kuikly.compose.ui.unit.dp
 import com.tencent.kuikly.compose.ui.unit.sp
 import com.aibaby.components.*
 import com.aibaby.theme.*
+import com.aibaby.utils.PlatformUtils
 
 @Composable
 fun SettingsScreen(
@@ -31,17 +32,19 @@ fun SettingsScreen(
     var selectedTheme by remember { mutableStateOf(AIBabyColors.Primary) }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         // Header (design: settings-header)
-        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp),
+        Row(Modifier.fillMaxWidth().padding(
+            start = PlatformUtils.horizontalPadding(),
+            end = PlatformUtils.endPadding() + PlatformUtils.headerEndPadding(),
+            top = 8.dp, bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }
             Spacer(Modifier.width(12.dp))
             Text("设置", fontSize = 26.sp, fontWeight = FontWeight.SemiBold,
                 fontFamily = FontFamily.Serif, letterSpacing = (-0.02).sp)
         }
-
-        LazyColumn(Modifier.fillMaxSize().padding(horizontal = 20.dp),
+        LazyColumn(Modifier.fillMaxSize()
+            .padding(start = PlatformUtils.horizontalPadding(), end = PlatformUtils.endPadding()),
             verticalArrangement = Arrangement.spacedBy(16.dp)) {
             // User card (design: settings-logged-in / settings-user-card)
             item {

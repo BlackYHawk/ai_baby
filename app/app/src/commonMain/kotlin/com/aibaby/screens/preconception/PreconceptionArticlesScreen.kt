@@ -13,7 +13,6 @@ import com.aibaby.theme.*
 @Composable
 fun PreconceptionArticlesScreen(onBack: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }; Spacer(Modifier.width(12.dp)); Text("备孕文章", style = AIBabyType.Title)

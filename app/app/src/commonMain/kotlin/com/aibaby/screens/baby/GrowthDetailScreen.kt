@@ -16,7 +16,6 @@ fun GrowthDetailScreen(onBack: () -> Unit = {}) {
     val tabs = listOf("体重", "身高", "头围")
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }

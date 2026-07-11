@@ -13,7 +13,6 @@ import com.aibaby.theme.*
 @Composable
 fun GrowthRecordsScreen(onBack: () -> Unit = {}, onAdd: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically) {

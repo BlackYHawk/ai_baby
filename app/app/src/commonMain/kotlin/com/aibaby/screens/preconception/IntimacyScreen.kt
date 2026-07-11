@@ -13,7 +13,6 @@ import com.aibaby.theme.*
 @Composable
 fun IntimacyScreen(onBack: () -> Unit = {}, onAdd: () -> Unit = {}) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
             Row(verticalAlignment = Alignment.CenterVertically) { IconBtn("←") { onBack() }; Spacer(Modifier.width(12.dp)); Text("同房记录", style = AIBabyType.Title) }
