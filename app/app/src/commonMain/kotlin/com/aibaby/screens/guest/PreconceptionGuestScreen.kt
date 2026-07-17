@@ -15,12 +15,12 @@ import com.aibaby.components.*
 import com.aibaby.theme.*
 import com.aibaby.utils.PlatformUtils
 
-private val GreenPrimary = Color(0xFF4CAF50)
-private val GreenDark = Color(0xFF2E7D32)
-private val GreenSoft = Color(0xFFE8F5E9)
-private val Orange = Color(0xFFFF9800)
-private val Pink = Color(0xFFE91E63)
-private val Blue = Color(0xFF2196F3)
+private val GreenPrimary = Color(0xFF30D158)
+private val GreenDark = Color(0xFF4CAF50)
+private val GreenSoft = Color(0x224CAF50)
+private val Orange = Color(0xFFFF9F0A)
+private val Pink = Color(0xFFC07080)
+private val Blue = AIBabyColors.BlueText
 
 @Composable
 fun PreconceptionGuestScreen(
@@ -30,8 +30,6 @@ fun PreconceptionGuestScreen(
     val hp = PlatformUtils.horizontalPadding()
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
-
         // Header: back button + title
         Row(
             Modifier
@@ -89,7 +87,6 @@ fun PreconceptionGuestScreen(
                         fontSize = 13.sp,
                         color = AIBabyColors.TextSecondary,
                         textAlign = TextAlign.Center,
-                        lineHeight = 1.4.sp,
                         modifier = Modifier.padding(bottom = 20.dp)
                     )
                     Button(
@@ -147,7 +144,7 @@ private fun GuestFeatureCard(icon: String, title: String, desc: String, iconColo
             Spacer(Modifier.height(8.dp))
             Text(title, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = AIBabyColors.TextPrimary)
             Spacer(Modifier.height(3.dp))
-            Text(desc, fontSize = 11.sp, color = AIBabyColors.TextSecondary, textAlign = TextAlign.Center, lineHeight = 1.3.sp)
+            Text(desc, fontSize = 11.sp, color = AIBabyColors.TextSecondary, textAlign = TextAlign.Center)
         }
     }
 }

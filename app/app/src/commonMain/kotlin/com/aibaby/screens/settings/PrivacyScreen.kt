@@ -57,6 +57,6 @@ private fun PrivacySection(title: String, content: String) {
     Spacer(Modifier.height(8.dp))
     Text(title, style = AIBabyType.BodyStrong)
     Spacer(Modifier.height(8.dp))
-    Text(content, style = AIBabyType.Body, lineHeight = 1.6.sp)
+    Text(content, style = AIBabyType.Body)
     Spacer(Modifier.height(16.dp))
 }

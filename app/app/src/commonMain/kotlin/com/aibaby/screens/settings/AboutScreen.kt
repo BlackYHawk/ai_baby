@@ -51,7 +51,7 @@ fun AboutScreen(onBack: () -> Unit = {}) {
             // Footer (design: version-info)
             Text("陪伴每一天\n记录宝宝成长每一步",
                 fontSize = 12.sp, color = AIBabyColors.TextSecondary,
-                textAlign = TextAlign.Center, lineHeight = 1.6.sp)
+                textAlign = TextAlign.Center)
         }
     }
 }

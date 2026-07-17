@@ -8,7 +8,6 @@ import com.tencent.kuikly.compose.foundation.layout.*
 import com.tencent.kuikly.compose.material3.Text
 import com.tencent.kuikly.compose.ui.Alignment
 import com.tencent.kuikly.compose.ui.Modifier
-import com.tencent.kuikly.compose.ui.graphics.Color
 import com.tencent.kuikly.compose.ui.text.font.FontWeight
 import com.tencent.kuikly.compose.ui.unit.dp
 import com.tencent.kuikly.compose.ui.unit.sp
@@ -25,16 +24,16 @@ enum class TabItem(val icon: String, val label: String, val index: Int) {
 fun TabBar(selectedTab: TabItem, onTabSelected: (TabItem) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth()
-            .background(AIBabyColors.Surface.copy(alpha = 0.92f))
-            .border(width = 1.dp, color = AIBabyColors.Border)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .background(AIBabyColors.Surface.copy(alpha = 0.95f))
+            .border(width = 0.5.dp, color = AIBabyColors.Border)
+            .padding(horizontal = 8.dp, vertical = 6.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         TabItem.entries.forEach { tab ->
             val isActive = tab == selectedTab
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.clickable { onTabSelected(tab) }.padding(vertical = 8.dp)
+                modifier = Modifier.clickable { onTabSelected(tab) }.padding(vertical = 6.dp)
             ) {
                 Text(
                     text = tab.icon,
@@ -44,7 +43,6 @@ fun TabBar(selectedTab: TabItem, onTabSelected: (TabItem) -> Unit) {
                 Text(
                     text = tab.label,
                     fontSize = 10.sp,
-                    letterSpacing = 0.02.sp,
                     fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Normal,
                     color = if (isActive) AIBabyColors.Primary else AIBabyColors.TextSecondary
                 )

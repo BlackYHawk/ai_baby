@@ -21,6 +21,8 @@ import com.aibaby.screens.forum.ForumDetailScreen
 import com.aibaby.screens.forum.ForumPostScreen
 import com.aibaby.screens.forum.ForumScreen
 import com.aibaby.screens.guest.GuestScreen
+import com.aibaby.screens.guest.PreconceptionGuestScreen
+import com.aibaby.screens.guest.PregnancyGuestScreen
 import com.aibaby.screens.home.HomeScreen
 import com.aibaby.screens.home.HomeNavigation
 import com.aibaby.screens.info.ArticleDetailScreen
@@ -163,6 +165,21 @@ fun AppNavigation(pager: Pager) {
             Screen.Guest -> GuestScreen(
                 onNavigateToLogin = { navigate(Screen.Login) },
                 onNavigateToHome = { navigate(Screen.Home) }
+            )
+
+            Screen.PregnancyGuest -> PregnancyGuestScreen(
+                onNavigateToLogin = { navigate(Screen.Login) },
+                onBack = { back() }
+            )
+
+            Screen.BabyGuest -> GuestScreen(
+                onNavigateToLogin = { navigate(Screen.Login) },
+                onNavigateToHome = { navigate(Screen.Home) }
+            )
+
+            Screen.PreconceptionGuest -> PreconceptionGuestScreen(
+                onNavigateToLogin = { navigate(Screen.Login) },
+                onBack = { back() }
             )
 
             Screen.Onboarding -> OnboardingScreen(
@@ -409,7 +426,7 @@ fun AppNavigation(pager: Pager) {
     }
 
     val showTabBar = currentScreen in setOf(
-        Screen.Home, Screen.Pregnancy, Screen.BabyGrowth, Screen.Reminders, Screen.Settings
+        Screen.Home, Screen.Pregnancy, Screen.BabyGrowth, Screen.Reminders, Screen.Settings, Screen.InfoFeed
     )
 
     if (showTabBar) {

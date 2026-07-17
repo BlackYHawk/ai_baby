@@ -23,8 +23,6 @@ fun PregnancyGuestScreen(
     val hp = PlatformUtils.horizontalPadding()
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
-
         // Header with back button + title
         Row(Modifier.fillMaxWidth().padding(start = hp, end = PlatformUtils.endPadding(), top = 8.dp, bottom = 16.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -46,21 +44,21 @@ fun PregnancyGuestScreen(
                 colors = CardDefaults.cardColors(containerColor = AIBabyColors.Surface),
                 border = BorderStroke(1.dp, AIBabyColors.Border)) {
                 Column(Modifier.padding(28.dp, 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Box(Modifier.size(64.dp).background(Color(0xFFFCE4EC), RoundedCornerShape(16.dp)),
+                    Box(Modifier.size(64.dp).background(AIBabyColors.Primary.copy(alpha = 0.12f), RoundedCornerShape(16.dp)),
                         contentAlignment = Alignment.Center) {
                         Text("📊", fontSize = 32.sp)
                     }
                     Spacer(Modifier.height(14.dp))
                     Text("孕期管家", fontSize = 26.sp, fontWeight = FontWeight.SemiBold,
-                        fontFamily = FontFamily.Serif, color = Color(0xFFC2185B))
+                        fontFamily = FontFamily.Serif, color = AIBabyColors.TextPrimary)
                     Spacer(Modifier.height(6.dp))
                     Text("孕周自动计算，产检提醒\n胎动记录，孕期全程陪伴",
                         fontSize = 13.sp, color = AIBabyColors.TextSecondary,
-                        textAlign = TextAlign.Center, lineHeight = 1.4.sp,
+                        textAlign = TextAlign.Center,
                         modifier = Modifier.padding(bottom = 20.dp))
                     Button(onClick = onNavigateToLogin, modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFE91E63))) {
+                        colors = ButtonDefaults.buttonColors(containerColor = AIBabyColors.Primary)) {
                         Text("登录开启孕期之旅", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }

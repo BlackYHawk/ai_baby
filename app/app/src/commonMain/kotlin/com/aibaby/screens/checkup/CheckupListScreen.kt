@@ -19,7 +19,6 @@ fun CheckupListScreen(
 ) {
     Box(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
         Column(Modifier.fillMaxSize()) {
-            StatusBar()
             Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically) {

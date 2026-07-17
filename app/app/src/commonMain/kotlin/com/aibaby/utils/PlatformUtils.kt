@@ -68,7 +68,7 @@ object PlatformUtils {
     /**
      * 获取状态栏高度
      */
-    fun statusBarPadding(): Dp = 18.dp
+    fun statusBarPadding(): Dp = 24.dp
 
     /**
      * 胶囊按钮占位宽度（小程序专用）

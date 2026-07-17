@@ -22,7 +22,6 @@ fun RegisterScreen(
     var code by remember { mutableStateOf("") }
 
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
-        StatusBar()
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically) {
             IconBtn("←") { onBack() }

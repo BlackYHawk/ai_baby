@@ -13,89 +13,90 @@ import com.tencent.kuikly.compose.ui.text.font.FontWeight
 import com.tencent.kuikly.compose.ui.unit.*
 import com.aibaby.components.*
 import com.aibaby.theme.*
-import com.aibaby.utils.PlatformUtils
 
 @Composable
-fun RemindersScreen(onBack: () -> Unit = {}, onAddReminder: () -> Unit = {}) {
+fun RemindersScreen(
+    onBack: () -> Unit = {},
+    onAddReminder: () -> Unit = {}
+) {
     Column(Modifier.fillMaxSize().background(AIBabyColors.Background)) {
         // Header
-        Row(Modifier.fillMaxWidth().padding(
-            start = PlatformUtils.horizontalPadding(),
-            end = PlatformUtils.endPadding() + PlatformUtils.headerEndPadding(),
-            top = 8.dp, bottom = 14.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            IconBtn("←") { onBack() }
-            Spacer(Modifier.width(12.dp))
-            Text("提醒管理", fontSize = 26.sp, fontWeight = FontWeight.SemiBold,
-                fontFamily = FontFamily.Serif, letterSpacing = (-0.02).sp)
-            Spacer(Modifier.weight(1f))
-            IconBtn("+") { onAddReminder() }
+        Box(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp)) {
+            BackBtn(onClick = onBack)
+            Text("提醒管理", fontSize = 17.sp, fontWeight = FontWeight.SemiBold,
+                color = AIBabyColors.TextPrimary,
+                modifier = Modifier.align(Alignment.Center).padding(horizontal = 48.dp))
+            Text("+", fontSize = 22.sp, color = AIBabyColors.TextPrimary,
+                modifier = Modifier.align(Alignment.CenterEnd))
         }
 
-        LazyColumn(Modifier.fillMaxSize()
-            .padding(start = PlatformUtils.horizontalPadding(), end = PlatformUtils.endPadding()),
-            verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Today section
+        LazyColumn(
+            Modifier.fillMaxSize().padding(top = 8.dp),
+            contentPadding = PaddingValues(bottom = 28.dp)
+        ) {
+            // Today
             item {
-                Text("今天", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                    color = AIBabyColors.TextSecondary, fontFamily = FontFamily.Monospace,
-                    letterSpacing = 0.06.sp, modifier = Modifier.padding(bottom = 8.dp))
+                ReminderSection("今天") {
+                    ReminderCard("⏰", "产检提醒", "第三次产检 · 海军医院",
+                        AIBabyColors.AccentSoft, AIBabyColors.Primary, "今天",
+                        AIBabyColors.AccentSoft, AIBabyColors.Primary)
+                    ReminderCard("📱", "内容推送", "每日健康资讯 · 已开启",
+                        AIBabyColors.BlueSoft, AIBabyColors.BlueText, "09:00")
+                }
             }
+
+            // This week
             item {
-                ReminderCard("⏰", "产检提醒", "第三次产检 · 海军医院",
-                    Color(0xFFCF6A5F), AIBabyColors.Primary, "今天", PillStyle.Accent)
+                ReminderSection("本周") {
+                    ReminderCard("⏰", "产检提醒", "第三次产检 · 明天 09:00",
+                        AIBabyColors.AccentSoft, AIBabyColors.Primary, "明天",
+                        AIBabyColors.GoldSoft, AIBabyColors.Gold)
+                    ReminderCard("💉", "疫苗提醒", "脊灰疫苗第2剂 · 6月3日",
+                        Color(0x26D4A0C0), Color(0xFFB07098), "提前3天")
+                    ReminderCard("🏥", "儿保提醒", "4月龄体检 · 6月15日",
+                        AIBabyColors.BlueSoft, AIBabyColors.BlueText, "提前3天")
+                    ReminderCard("⏱", "胎动计数", "孕28周后开启 · 每天 20:00",
+                        AIBabyColors.AccentSoft, AIBabyColors.Primary, "每天")
+                }
             }
-            item {
-                ReminderCard("📷", "内容推送", "每日健康资讯 · 已开启",
-                    Color(0xFF4A85B0), Color(0xFF4A85B0), "09:00", null)
-            }
-            // This week section
-            item {
-                Text("本周", fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                    color = AIBabyColors.TextSecondary, fontFamily = FontFamily.Monospace,
-                    letterSpacing = 0.06.sp, modifier = Modifier.padding(top = 12.dp, bottom = 8.dp))
-            }
-            item {
-                ReminderCard("⏰", "产检提醒", "第三次产检 · 明天 09:00",
-                    Color(0xFFCF6A5F), AIBabyColors.Primary, "明天", PillStyle.Warning)
-            }
-            item {
-                ReminderCard("💉", "疫苗提醒", "脊灰疫苗第2剂 · 6月3日",
-                    Color(0xFFD4A0C0), Color(0xFFB07098), "提前3天", null)
-            }
-            item {
-                ReminderCard("📖", "儿保提醒", "4月龄体检 · 6月15日",
-                    Color(0xFF4A85B0), Color(0xFF4A85B0), "提前3天", null)
-            }
-            item {
-                ReminderCard("👶", "胎动计数", "孕28周后开启 · 每天 20:00",
-                    Color(0xFFCF6A5F), AIBabyColors.Primary, "每天", null)
-            }
-            item { Spacer(Modifier.height(28.dp)) }
         }
     }
 }
 
 @Composable
-private fun ReminderCard(icon: String, title: String, subtitle: String,
-                          iconBg: Color, iconFg: Color, time: String, badgeStyle: PillStyle?) {
-    Card(shape = AIBabyShape.Card,
-        colors = CardDefaults.cardColors(containerColor = AIBabyColors.Surface),
-        border = BorderStroke(1.dp, AIBabyColors.Border)) {
-        Row(Modifier.padding(13.dp, 15.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(36.dp).background(iconBg.copy(alpha = 0.15f), RoundedCornerShape(10.dp)),
-                contentAlignment = Alignment.Center) { Text(icon, fontSize = 16.sp) }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                Text(subtitle, fontSize = 12.sp, color = AIBabyColors.TextSecondary,
-                    modifier = Modifier.padding(top = 1.dp))
-            }
-            if (badgeStyle != null) {
-                Pill(time, badgeStyle)
-            } else {
-                Text(time, fontSize = 11.sp, fontFamily = FontFamily.Monospace, color = AIBabyColors.TextSecondary)
-            }
+private fun ReminderSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
+        Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+            color = AIBabyColors.TextPrimary, modifier = Modifier.padding(bottom = 10.dp))
+        content()
+    }
+}
+
+@Composable
+private fun ReminderCard(
+    icon: String, title: String, subtitle: String,
+    iconBg: Color, iconFg: Color, badge: String,
+    badgeBg: Color = AIBabyColors.AccentSoft, badgeFg: Color = AIBabyColors.Primary
+) {
+    Row(
+        Modifier.fillMaxWidth()
+            .background(AIBabyColors.Surface, RoundedCornerShape(14.dp))
+            .border(1.dp, AIBabyColors.Border, RoundedCornerShape(14.dp))
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            Modifier.size(36.dp)
+                .background(iconBg, RoundedCornerShape(10.dp)),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(icon, fontSize = 17.sp)
         }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, fontSize = 14.sp, fontWeight = FontWeight.Medium, color = AIBabyColors.TextPrimary)
+            Text(subtitle, fontSize = 12.sp, color = AIBabyColors.TextSecondary)
+        }
+        Badge(badge, badgeBg, badgeFg)
     }
 }

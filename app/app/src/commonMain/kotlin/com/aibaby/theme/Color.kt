@@ -2,20 +2,51 @@ package com.aibaby.theme
 
 import com.tencent.kuikly.compose.ui.graphics.Color
 
-// 来自 docs/superpowers/specs/2026-06-16-pre-research/tokens.md
-// (oklch → sRGB,21/22 设计稿一致,以 oklch 换算为准)
+/**
+ * Design tokens from the 孕妈伴侣 design spec.
+ * Dark theme: --bg #111111, --surface #1c1c1e, --accent #30d158
+ */
 object AIBabyColors {
-    val Background = Color(0xFFFDF3E8)   // --bg       oklch(97% 0.018 70)
-    val Surface = Color(0xFFFBF6F0)      // --surface  oklch(99% 0.008 70) (微调到与现有 Colors.kt 一致)
-    val TextPrimary = Color(0xFF221812)   // --fg       oklch(22% 0.02 50)
-    val TextSecondary = Color(0xFF6C605A) // --muted    oklch(50% 0.018 50)
-    val Border = Color(0xFFE4DDD4)       // --border   oklch(90% 0.014 70)
-    val Primary = Color(0xFFCF6A5F)      // --accent   oklch(64% 0.13 28)
-    val AccentSoft = Color(0xFFF8E7E1)   // --accent-soft = accent 14% on surface
-    val FgSoft = Color(0xFFF2EDE8)       // --fg-soft = fg 6% on surface
-    val Error = Color(0xFFB3261E)
-    val Success = Color(0xFF4F8A4A)
+    // Base
+    val Background = Color(0xFF111111)
+    val Surface = Color(0xFF1C1C1E)
+    val TextPrimary = Color(0xFFFFFFFF)
+    val TextSecondary = Color(0xFF8E8E93)
+    val Border = Color(0xFF38383A)
+
+    // Brand accent (green)
+    val Primary = Color(0xFF30D158)
+    val AccentSoft = Color(0x2630D158)       // accent 15% opacity
+
+    // Semantic
+    val FgSoft = Color(0x0FFFFFFF)           // fg 6% opacity
+    val Error = Color(0xFFFF453A)
+    val Warning = Color(0xFFFF9F0A)
+    val Info = Color(0xFF64D2FF)
+    val Success = Color(0xFF30D158)
+
+    // On-colors
     val OnPrimary = Color(0xFFFFFFFF)
-    val OnBackground = Color(0xFF221812)
-    val OnSurface = Color(0xFF221812)
+    val OnBackground = Color(0xFFFFFFFF)
+    val OnSurface = Color(0xFFFFFFFF)
+
+    // Derived — used throughout screens
+    val WechatGreen = Color(0xFF07C160)
+
+    // Custom accent variants used across modules
+    val Blue = Color(0xFF64D2FF)
+    val BlueSoft = Color(0x267BAAD4)         // ~15%
+    val BlueText = Color(0xFF4A85B0)
+
+    val Gold = Color(0xFFB08010)
+    val GoldSoft = Color(0x1ED4A030)         // ~12%
+
+    val Pink = Color(0xFFC07080)
+    val PinkSoft = Color(0x22F0C8D8)
+
+    val Purple = Color(0xFF7050A0)
+    val PurpleSoft = Color(0x229A7FD4)
+
+    val SageSolid = Color(0xFF4A8050)
+    val SageLight = Color(0x227DA870)        // ~13%
 }
