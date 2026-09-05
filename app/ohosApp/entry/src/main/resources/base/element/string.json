@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "AI Baby entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "AI Baby main ability"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "AI Baby"
+    }
+  ]
+}

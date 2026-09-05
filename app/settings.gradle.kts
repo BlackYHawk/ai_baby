@@ -17,6 +17,8 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "kuikly"
-include(":app")
-include(":demo")
-include(":miniapp")
+include(":core")
+include(":render-web:base")
+include(":render-web:miniapp")
+include(":androidApp")
+include(":miniApp")

@@ -13,8 +13,9 @@ Kuikly (Kotlin Multiplatform) 跨端母婴健康应用，支持 Android / iOS / 
 
 ```
 app/
-├── app/
-│   ├── build.gradle.kts
+├── core/                                 # KMP 跨端业务模块(Kuikly Compose, 44 屏)
+│   ├── build.gradle.kts                  #   主构建(Kotlin 2.1.21)
+│   ├── build.ohos.gradle.kts             #   鸿蒙构建(定制 Kotlin 2.0.21-KBA-010)
 │   └── src/
 │       └── commonMain/kotlin/com/aibaby/
 │           ├── App.kt                    # 应用入口
@@ -41,6 +42,10 @@ app/
 │           ├── components/               # 7 个通用组件
 │           ├── modules/                  # Bugly/DB/Push/UserPreferences 模块
 │           └── theme/                    # 主题(颜色/字体/形状)
+├── androidApp/                           # Android 宿主壳工程
+├── iosApp/                               # iOS 宿主壳工程(Xcode + OpenKuiklyIOSRender)
+├── ohosApp/                              # 鸿蒙宿主壳工程(DevEco + @kuikly-open/render)
+├── miniApp/                              # 微信小程序壳工程(Kotlin/JS)
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
@@ -112,10 +117,84 @@ app/
 
 ## 构建
 
+### Android
+
 ```bash
 cd app/
-./gradlew :app:assembleDebug
+./gradlew :androidApp:assembleDebug
+# 产物: androidApp/build/outputs/apk/debug/androidApp-debug.apk
 ```
+
+### iOS
+
+业务 framework 由 core 模块经 KMP cocoapods 集成自动编译（Xcode 构建脚本阶段调用
+`:core:syncFramework`），渲染器使用 vendored 的 OpenKuiklyIOSRender 2.21.0
+（`iosApp/Vendor/KuiklyUI-2.21.0`，已 gitignore；重建方式：
+`cd ~/Documents/GitHub/KuiklyUI && git worktree add <项目>/app/iosApp/Vendor/KuiklyUI-2.21.0 2.21.0`）。
+
+```bash
+cd app/iosApp
+xcodegen generate          # 仅 project.yml 变更后需要
+pod install                # 仅 Podfile 变更后需要
+xcodebuild -workspace iosApp.xcworkspace -scheme iosApp \
+  -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+
+# UI 冒烟测试(引导页 → 各模式 Guest 页跳转)
+xcodebuild -workspace iosApp.xcworkspace -scheme iosApp \
+  -sdk iphonesimulator -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
+
+### 鸿蒙
+
+KMP 业务 so 使用 Kuikly 定制 Kotlin 工具链（2.0.21-KBA-010）单独编译：
+
+```bash
+cd app/
+OHOS_SDK_HOME=/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony \
+  ./gradlew -c settings.ohos.gradle.kts :core:linkDebugSharedOhosArm64
+# 产物: core/build/bin/ohosArm64/sharedDebugShared/libshared.so (+ libshared_api.h)
+```
+
+宿主壳工程（DevEco / hvigor）：
+
+```bash
+export PATH="/Applications/DevEco-Studio.app/Contents/tools/node/bin:$PATH"
+export DEVECO_SDK_HOME=/Applications/DevEco-Studio.app/Contents/sdk
+cd app/ohosApp
+ohpm install
+/Applications/DevEco-Studio.app/Contents/tools/hvigor/bin/hvigorw assembleHap \
+  --mode module -p product=default -p buildMode=debug --no-daemon
+# 产物: entry/build/default/outputs/default/entry-default-unsigned.hap
+```
+
+更新业务 so 后同步到宿主：
+
+```bash
+cp core/build/bin/ohosArm64/sharedDebugShared/libshared.so ohosApp/entry/libs/arm64-v8a/
+cp core/build/bin/ohosArm64/sharedDebugShared/libshared_api.h \
+  ohosApp/entry/src/main/cpp/thirdparty/biz_entry/
+```
+
+### 微信小程序
+
+miniApp 壳工程（Kotlin/JS 渲染宿主）依赖 `render-web/{base,miniapp}` 源码模块
+（vendored 自 KuiklyUI 2.21.0 的 core-render-web，官方同样以源码方式集成）：
+
+```bash
+cd app/
+./gradlew :core:packLocalJSBundleDebug        # 业务 bundle → core/build/dist/js/developmentExecutable/ai_baby.js
+./gradlew :miniApp:jsMiniAppDevelopmentWebpack # 渲染宿主 → miniApp/dist/lib + 业务 bundle → miniApp/dist/business
+```
+
+产物都在 `miniApp/dist/`，用微信开发者工具打开该目录即可运行：
+
+```bash
+/Applications/wechatwebdevtools.app/Contents/MacOS/cli open \
+  --project /Users/heyong/RustroverProjects/ai_baby/app/miniApp/dist
+# 首次使用需先扫码登录开发者工具: .../cli login
+```
+
+构建 release：`./gradlew :core:packLocalJSBundleRelease :miniApp:jsMiniAppProductionWebpack`
 
 ## 后端
 

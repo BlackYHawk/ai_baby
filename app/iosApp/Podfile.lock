@@ -1,0 +1,21 @@
+PODS:
+  - core (1.0)
+  - OpenKuiklyIOSRender (2.0.0)
+
+DEPENDENCIES:
+  - core (from `../core`)
+  - OpenKuiklyIOSRender (from `Vendor/KuiklyUI-2.21.0`)
+
+EXTERNAL SOURCES:
+  core:
+    :path: "../core"
+  OpenKuiklyIOSRender:
+    :path: Vendor/KuiklyUI-2.21.0
+
+SPEC CHECKSUMS:
+  core: 45f9c41be074729440d66ff4cc1993d2d56c9d0e
+  OpenKuiklyIOSRender: 0ea7064904d6b4e1fd4d0f3f63b3230dfc1584d0
+
+PODFILE CHECKSUM: f3647ec890d3f030e43f96ce04c3bb1c73b9ce03
+
+COCOAPODS: 1.17.0
